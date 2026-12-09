@@ -1,0 +1,21 @@
+{
+  "inputs": [
+    {
+      "id": "postgres-database-url",
+      "type": "promptString",
+      "description": "PostgreSQL connection string for a SELECT-only database role",
+      "password": true
+    }
+  ],
+  "servers": {
+    "postgres-readonly": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["${workspaceFolder}/dist/index.js"],
+      "env": {
+        "DATABASE_URL": "${input:postgres-database-url}",
+        "PG_SCHEMA_ALLOWLIST": "public"
+      }
+    }
+  }
+}
